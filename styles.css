@@ -434,8 +434,8 @@ canvas#forest-bg {
 ============================================================================ */
 #music-btn {
   position: fixed;
-  bottom: 20px; right: 20px;
-  z-index: 9999;
+  bottom: 14px; right: 14px;
+  z-index: 999;
   background: #C38380; /* Rosy Blush */
   border: 1px solid #E8E1D1;
   color: #FFFFFF;
@@ -452,26 +452,36 @@ canvas#forest-bg {
 
 /* ============================================================================
    RESPONSIVE — DISPOSITIVOS MÓVILES (max-width: 450px)
+   ✅ FIX: se eliminó el bloque #inv-root con max-height:100vh que sobreescribía
+   el límite de 740px de la regla base. Ese override hacía que en celulares la
+   tarjeta se estirara a pantalla completa, dejando un espacio vacío debajo del
+   contenido (mostrando solo el "piso" del bosque animado).
 ============================================================================ */
 @media (max-width: 450px) {
+
   .page {
-    padding: 14px 12px;
+    padding: 14px 12px; /* Espaciado comprimido para optimizar el área vertical */
   }
+
   .glass {
     padding: 12px 16px;
   }
+
   .title-fairy   { font-size: 2.1rem; }
   .section-title { font-size: 2rem; }
   .msg-text      { font-size: 0.95rem; }
+
   .dual-shiny-container { max-width: 280px; gap: 8px; }
   .shiny-frame          { max-width: 125px; }
+
   .cd-num   { font-size: 1.3rem; }
   .cd-block { padding: 4px 6px; min-width: 55px; }
 }
 
-/* ============================================================================
-   OPTIMIZACIÓN MÓVIL ESTRICTA - CONTROL DE ESPACIOS, ALTURAS Y POSICIÓN ARRIBA
-============================================================================ */
+/* ======================================================== */
+/* OPTIMIZACIÓN MÓVIL ESTRICTA - EVITA ESPACIOS Y SCROLL    */
+/* ======================================================== */
+
 html, body {
   margin: 0;
   padding: 0;
@@ -488,7 +498,7 @@ html, body {
   overflow: hidden;
 }
 
-/* Mantenemos absolute en las páginas móviles para corregir el apilamiento invisible */
+/* Forzar que las hojas ocupen exactamente el alto visible */
 .page {
   box-sizing: border-box;
   width: 100%;
@@ -497,165 +507,188 @@ html, body {
   flex-direction: column !important;
   justify-content: space-between !important;
   align-items: center !important;
-  padding: 4vh 20px 6vh 20px !important; /* Espacio extra abajo para rescatar los botones */
-  position: absolute !important;
+  padding: 3vh 20px !important;
+  position: absolute;
   top: 0;
   left: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
 }
 
-/* --- SOLUCIÓN CLAVE: FORZAR BOTONES VISIBLES Y SUBIRLOS MÁS ARRIBA --- */
-.controls-container {
-  width: 100% !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  margin-top: auto !important;
-  
-  /* Elevamos el contenedor completo sobre el área de peligro inferior */
-  position: relative !important;
-  bottom: 30px !important; /* ¡Modifica este número si deseas subirlos aún más alto! */
-  z-index: 999 !important;
-  pointer-events: auto !important;
+.page.active {
+  opacity: 1;
+  pointer-events: auto;
+  position: relative;
 }
 
-/* Forzar que los botones se muestren con el color correcto */
-.nav-btn, .nav-btn-primary {
-  display: inline-block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  padding: 11px 28px !important;
-  font-size: 0.9rem !important;
-  border-radius: 40px !important;
-  box-shadow: 0 4px 12px rgba(195, 131, 128, 0.35) !important;
-}
-
-.btn-group-row {
-  display: flex !important;
-  gap: 12px !important;
-  justify-content: center !important;
-  width: 100% !important;
-}
-
-/* --- AJUSTES DE CONTENEDORES PARA EVITAR COCHURAS VERTICALES --- */
+/* --- HOJA 1: PORTADA --- */
 .top-brand-container {
   text-align: center;
   width: 100%;
 }
-
 .title-fairy-main {
-  font-size: 2.3rem;
-  margin-top: -2px;
+  font-family: inherit; /* Mantiene tu tipografía actual */
+  font-size: 2.5rem;
+  margin-top: -4px;
   line-height: 1.1;
 }
-
 .main-invitation-glass {
-  width: 92% !important;
-  max-height: 18vh !important;
-  padding: 12px 15px !important;
+  width: 90% !important;
+  max-height: 15vh !important;
+  padding: 10px 15px !important;
   margin: 1vh 0 !important;
   box-sizing: border-box;
   overflow-y: auto;
 }
-
 .main-invitation-glass p {
-  font-size: 0.95rem !important;
-  line-height: 1.4 !important;
+  font-size: 0.9rem !important;
+  line-height: 1.35 !important;
   margin: 0 !important;
 }
+.nav-btn-primary {
+  padding: 12px 35px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 25px;
+  background-color: #C38380;
+  color: white;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(195, 131, 128, 0.4);
+}
 
+/* --- CONTENEDORES GLOBALES AJUSTADOS --- */
 .dual-shiny-container {
   display: flex !important;
   gap: 10px !important;
   justify-content: center !important;
   align-items: center !important;
   width: 100% !important;
-  max-height: 22vh !important;
+  max-height: 25vh !important;
   margin: 1vh 0 !important;
 }
 
 .shiny-frame {
-  width: 36vw !important;
-  height: 22vh !important;
-  max-width: 135px !important;
-  max-height: 170px !important;
-  border-radius: 12px !important;
-  overflow: hidden !important;
-}
-
-.photo-frame {
-  width: 68vw !important;
+  width: 38vw !important;
   height: 24vh !important;
+  max-width: 140px !important;
   max-height: 180px !important;
-  margin: 1vh auto !important;
   border-radius: 12px !important;
   overflow: hidden !important;
 }
 
-.photo-frame img, .shiny-frame img {
+.shiny-frame img {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
 }
 
+.photo-frame {
+  width: 70vw !important;
+  height: 26vh !important;
+  max-height: 200px !important;
+  margin: 1vh auto !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- AJUSTES DE LAS CAJAS GLASS --- */
 .normal-glass-box {
-  width: 92% !important;
-  max-height: 22vh !important;
+  width: 90% !important;
+  max-height: 20vh !important;
   padding: 12px !important;
   overflow-y: auto;
   box-sizing: border-box;
 }
-
 .compact-glass-box {
-  width: 92% !important;
+  width: 90% !important;
   padding: 10px !important;
-  margin: 4px 0 !important;
+  margin: 5px 0 !important;
   box-sizing: border-box;
 }
 
-/* --- AJUSTES DETALLES MÓVIL (PÁGINA 6) --- */
+/* --- BOTONES Y CONTROLES --- */
+.controls-container {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  margin-top: auto !important;
+  padding-bottom: 5px !important;
+}
+.btn-group-row {
+  display: flex !important;
+  gap: 10px !important;
+}
+
+/* --- AJUSTES PÁGINA 6 (Detalles) --- */
 .scrollable-details-box {
-  width: 92% !important;
-  max-height: 48vh !important;
+  width: 90% !important;
+  max-height: 55vh !important;
   padding: 12px !important;
   overflow-y: auto !important;
   text-align: left !important;
   box-sizing: border-box;
 }
-
-.info-block { margin-bottom: 5px; }
-.info-val-highlight { font-weight: 600; margin-bottom: 2px; font-size: 0.88rem; }
-.msg-text-small { opacity: 0.85; line-height: 1.2; font-size: 0.76rem; }
-.separator-line { border: 0; border-top: 1px solid rgba(195, 131, 128, 0.2); margin: 5px 0; }
-.confirm-inside-box { margin-top: 5px; text-align: center; }
-.info-val-title { font-weight: bold; color: #C38380; font-size: 0.95rem; }
-
+.info-block {
+  margin-bottom: 6px;
+}
+.info-val-highlight {
+  font-weight: 600;
+  margin-bottom: 2px;
+  font-size: 0.9rem;
+}
+.msg-text-small {
+  opacity: 0.85;
+  line-height: 1.2;
+  font-size: 0.78rem;
+}
+.separator-line {
+  border: 0;
+  border-top: 1px solid rgba(195, 131, 128, 0.2);
+  margin: 6px 0;
+}
+.confirm-inside-box {
+  margin-top: 6px;
+  text-align: center;
+}
+.info-val-title {
+  font-weight: bold;
+  color: #C38380;
+  font-size: 1rem;
+}
 .whatsapp-btn {
   width: 100%;
-  padding: 9px;
-  font-size: 0.8rem;
+  padding: 10px;
+  font-size: 0.85rem;
   font-weight: 600;
   background-color: #C38380;
   color: white;
   border: none;
   border-radius: 20px;
+  box-shadow: 0 4px 8px rgba(195,131,128,0.25);
 }
 
-/* --- AJUSTES GALERÍA MÓVIL (PÁGINA 7) --- */
+/* --- AJUSTES PÁGINA 7 (Galería) --- */
 .scrollable-gallery-box {
-  width: 92% !important;
-  max-height: 48vh !important;
+  width: 90% !important;
+  max-height: 52vh !important;
   padding: 10px !important;
   overflow-y: auto !important;
   box-sizing: border-box;
 }
-
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 8px;
   width: 100%;
 }
-
 .gallery-item {
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -663,8 +696,28 @@ html, body {
   border-radius: 10px;
   border: 2px solid rgba(195, 131, 128, 0.3);
 }
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
-/* Mini variables semánticas */
-.date-highlight-text { font-weight: bold; margin: 4px 0; font-size: 0.9rem; }
-.location-title-text { font-weight: bold; margin-bottom: 4px; font-size: 1rem; text-align: center; }
-.countdown-label-text { font-size: 0.7rem; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 4px; text-align: center; }
+/* Estilos complementarios pequeños */
+.date-highlight-text {
+  font-weight: bold;
+  margin: 4px 0;
+  font-size: 0.95rem;
+}
+.location-title-text {
+  font-weight: bold;
+  margin-bottom: 6px;
+  font-size: 1.05rem;
+  text-align: center;
+}
+.countdown-label-text {
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  text-align: center;
+}

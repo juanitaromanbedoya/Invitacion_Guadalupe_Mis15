@@ -5,7 +5,7 @@
 ============================================================================ */
 
 /* ===== CONFIGURACIÓN Y SISTEMA DE NAVEGACIÓN ===== */
-const PAGES = 6; // Define la cantidad total de páginas que tiene la tarjeta interactiva
+const PAGES = 7; // CORREGIDO: Ahora refleja correctamente las 7 páginas del HTML
 let current = 0; // Registra la posición de la página actual que ve el usuario (0 es la Portada)
 let typingTimeout; // Variable global encargada de almacenar y controlar el temporizador de la máquina de escribir
 
@@ -14,12 +14,15 @@ function goTo(n) {
   // Remueve la clase 'active' de la página que estaba viéndose actualmente
   const activePage = document.getElementById('p' + (current + 1));
   if (activePage) activePage.classList.remove('active');
+
   
   current = n; // Actualiza el índice global al de la nueva página seleccionada
   
   // Añade la clase 'active' a la nueva página seleccionada para iniciar su animación CSS
   const nextPage = document.getElementById('p' + (current + 1));
-  if (nextPage) nextPage.classList.add('active');
+  if (nextPage) {
+    nextPage.classList.add('active');
+  }
 
   // ===== CONTROL CENTRALIZADO DE EFECTOS MÁQUINA DE ESCRIBIR =====
 
@@ -94,7 +97,7 @@ function toggleMusic() {
     audio.pause(); 
     if (musicBtn) musicBtn.textContent = '🎵'; 
   } else { 
-    audio.play().catch(err => console.log("Error al reproducir:", err)); 
+    audio.play().catch(err => console.log("Error al activar música:", err)); 
     if (musicBtn) musicBtn.textContent = '⏸'; 
   }
   musicPlaying = !musicPlaying; 
@@ -110,10 +113,14 @@ function handleFirstOpen() {
       if (musicBtn) musicBtn.textContent = '⏸';
       musicPlaying = true; 
     }).catch(err => {
-      console.log("El navegador bloqueó el auto-play inicial:", err); 
+      console.log("El navegador bloqueó el auto-play inicial, reintentando...", err); 
+      // Forzar encendido alternativo ante bloqueos nativos de iOS/Android
+      audio.muted = false;
+      audio.play();
     });
   }
   
+  // Cambia correctamente de la Portada (Índice 0) a La Quinceañera (Índice 1)
   if (typeof goTo === 'function') {
     goTo(1); 
   }
@@ -179,7 +186,6 @@ const stars = Array.from({ length: 80 }, () => ({
 }));
 
 function drawTree(cx, groundY, h, w, dark) {
-  // Siluetas de árboles estilizadas en armonía con Rose Taupe y Soft Peach
   ctx.fillStyle = dark ? '#CBB6A8' : '#DCC8BC'; 
   ctx.beginPath();
   ctx.moveTo(cx, groundY - h);
@@ -195,7 +201,6 @@ function drawTree(cx, groundY, h, w, dark) {
 }
 
 function drawMushroom(x, y, r, col) {
-  // Hongos de jardín adaptados a la armonía Rosy Blush y Soft Peach
   ctx.fillStyle = '#E3D7CE'; 
   ctx.fillRect(x - r * 0.18, y - r * 0.4, r * 0.36, r * 0.5);
   ctx.fillStyle = col; 
@@ -222,7 +227,7 @@ function drawFairy(W, H) {
     const ratio = i / fairy.trail.length;
     ctx.beginPath();
     ctx.arc(pt.x, pt.y, 2.5 * ratio, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(195,131,128,${0.6 * ratio})`; // Estela Rosy Blush suave
+    ctx.fillStyle = `rgba(195,131,128,${0.6 * ratio})`; 
     ctx.fill();
     pt.a -= 0.03;
   });
@@ -232,9 +237,9 @@ function drawFairy(W, H) {
 
   ctx.save();
   ctx.translate(fx, fy);
-  ctx.fillStyle = '#C38380'; // Hada de luz Rosy Blush
+  ctx.fillStyle = '#C38380'; 
   ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI * 2); ctx.fill(); 
-  ctx.fillStyle = 'rgba(216, 182, 159, 0.7)'; // Alas de seda Soft Peach
+  ctx.fillStyle = 'rgba(216, 182, 159, 0.7)'; 
   ctx.beginPath(); ctx.ellipse(-8, -4, 10, 6, -0.4, 0, Math.PI * 2); ctx.fill(); 
   ctx.beginPath(); ctx.ellipse(8,  -4, 10, 6,  0.4, 0, Math.PI * 2); ctx.fill(); 
   ctx.restore();
@@ -244,7 +249,6 @@ let sparkles = [];
 
 function addSparkle(x, y) {
   for (let i = 0; i < 4; i++) {
-    // Partículas mágicas que cambian a tonalidades de Rosy Blush y destellos blancos
     const col = Math.random() < 0.6
       ? `hsl(${355 + Math.random() * 15}, 42%, ${65 + Math.random() * 10}%)`
       : `hsl(0, 0%, ${95 + Math.random() * 5}%)`;
@@ -281,14 +285,12 @@ function drawForest() {
   const W = canvas.width, H = canvas.height;
   ctx.clearRect(0, 0, W, H); 
 
-  // NUEVO FONDO: Degradado premium de Antique Lace hacia un tono ligeramente más cálido y suave
   const sky = ctx.createLinearGradient(0, 0, 0, H);
   sky.addColorStop(0,   '#FDFBF7'); 
   sky.addColorStop(0.5, '#E8E1D1'); 
   sky.addColorStop(1,   '#DFD7C5');
   ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
 
-  // LUNA / SOL DE CRISTAL: Resplandor sutil basado en Rosy Blush
   ctx.shadowBlur  = 25; ctx.shadowColor = '#C38380';
   ctx.fillStyle   = 'rgba(253, 251, 247, 0.95)';
   ctx.beginPath(); ctx.arc(W * 0.8, H * 0.12, 28, 0, Math.PI * 2); ctx.fill();
@@ -296,7 +298,6 @@ function drawForest() {
   ctx.fillStyle = 'rgba(216, 182, 159, 0.3)';
   ctx.beginPath(); ctx.arc(W * 0.8 + 8, H * 0.12 - 4, 24, 0, Math.PI * 2); ctx.fill(); 
 
-  // ESTRELLAS: Luces Rosy Blush y Soft Peach titilantes sobre el plano claro
   stars.forEach(s => {
     s.a += s.speed;
     if (s.a > 1) s.a = 0;
@@ -307,16 +308,13 @@ function drawForest() {
   });
   ctx.globalAlpha = 1;
 
-  // HORIZONTE DE SUELO: Integrado suavemente con las tarjetas
   const gnd = ctx.createLinearGradient(0, H * 0.72, 0, H);
   gnd.addColorStop(0, '#D8B69F'); 
   gnd.addColorStop(1, '#CBB09C');
   ctx.fillStyle = gnd; ctx.fillRect(0, H * 0.72, W, H * 0.28);
 
-  // Capa trasera de árboles pálidos
   [{cx:0.05,h:0.55,w:0.14}, {cx:0.18,h:0.62,w:0.16}, {cx:0.82,h:0.58,w:0.14}, {cx:0.95,h:0.65,w:0.16}].forEach(tr => drawTree(tr.cx * W, H * 0.73, tr.h * H, tr.w * W, true));
 
-  // Flores de luz / destellos en Rosy Blush brillante
   const glow = Math.sin(t * 0.04) * 0.2 + 0.8;
   ctx.shadowBlur  = 14; ctx.shadowColor = '#C38380';
   ctx.fillStyle   = `rgba(195, 131, 128, ${glow * 0.6})`;
@@ -325,14 +323,11 @@ function drawForest() {
   });
   ctx.shadowBlur = 0;
 
-  // Hongos decorativos recolorados a sintonía de la paleta para una perfecta integración estética
   drawMushroom(W * 0.08, H * 0.76, 22, '#C38380'); drawMushroom(W * 0.22, H * 0.77, 16, '#9C7164');
   drawMushroom(W * 0.78, H * 0.77, 18, '#D8B69F'); drawMushroom(W * 0.92, H * 0.76, 24, '#E8E1D1');
 
-  // Capa delantera de árboles estilizados
   [{cx:-0.02,h:0.4,w:0.2}, {cx:0.28,h:0.45,w:0.18}, {cx:0.72,h:0.44,w:0.18}, {cx:1.02,h:0.42,w:0.2}].forEach(tr => drawTree(tr.cx * W, H * 0.75, tr.h * H, tr.w * W, false));
 
-  // Luciérnagas ambientales rosadas y cálidas flotando cerca de la arboleda
   for (let i = 0; i < 8; i++) {
     const angle = t * 0.05 + i * 0.78;
     const fx2   = (0.15 + i * 0.1) * W + Math.sin(angle + i) * 20;
@@ -343,7 +338,6 @@ function drawForest() {
     ctx.globalAlpha = 1;
   }
 
-  // Desplazamiento y renderizado del hada madrina principal
   fairy.x += fairy.vx;
   fairy.y  = 0.22 + Math.sin(t * 0.05) * 0.08; 
   if (fairy.x > W + 60) { fairy.x = -60; fairy.trail = []; } 
