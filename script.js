@@ -5,50 +5,65 @@
 ============================================================================ */
 
 /* ===== CONFIGURACIÓN Y SISTEMA DE NAVEGACIÓN ===== */
-const PAGES = 7; // CORREGIDO: Ahora refleja correctamente las 7 páginas del HTML
-let current = 0; // Registra la posición de la página actual que ve el usuario (0 es la Portada)
-let typingTimeout; // Variable global encargada de almacenar y controlar el temporizador de la máquina de escribir
+const PAGES = 7; 
+let current = 0; 
+let typingTimeout; 
 
-// Función principal para cambiar de página
+// Inicialización: Forzar que solo la página inicial esté visible físicamente al cargar
+document.addEventListener("DOMContentLoaded", () => {
+  for (let i = 1; i <= PAGES; i++) {
+    const page = document.getElementById('p' + i);
+    if (page) {
+      if (i === 1) {
+        page.style.display = 'flex';
+      } else {
+        page.style.display = 'none';
+      }
+    }
+  }
+});
+
+// Función principal para cambiar de página (CORREGIDA para evitar bloqueos de clicks)
 function goTo(n) {
-  // Remueve la clase 'active' de la página que estaba viéndose actualmente
+  // 1. Desactivar y ocultar por completo la página anterior
   const activePage = document.getElementById('p' + (current + 1));
-  if (activePage) activePage.classList.remove('active');
+  if (activePage) {
+    activePage.classList.remove('active');
+    activePage.style.display = 'none'; // Desaparece físicamente para liberar clicks
+  }
 
-  
-  current = n; // Actualiza el índice global al de la nueva página seleccionada
-  
-  // Añade la clase 'active' a la nueva página seleccionada para iniciar su animación CSS
+  // 2. Actualizar el índice de la página actual
+  current = n; 
+
+  // 3. Activar y mostrar la nueva página
   const nextPage = document.getElementById('p' + (current + 1));
   if (nextPage) {
-    nextPage.classList.add('active');
+    nextPage.style.display = 'flex'; // Aparece en el DOM
+    // Pequeño delay imperceptible para que el navegador asimile el display antes de la animación de opacidad
+    setTimeout(() => {
+      nextPage.classList.add('active');
+    }, 10);
   }
 
   // ===== CONTROL CENTRALIZADO DE EFECTOS MÁQUINA DE ESCRIBIR =====
-
-  // Página 2 (id="p2" | Índice 1)
   if (n === 1) { 
     clearTimeout(typingTimeout); 
     const textoPagina2 = "Hoy el universo se detuvo para celebrar a la niña que se convirtió en una princesa. Guadalupe, tu sonrisa ilumina todo rincón y tu corazón es pura magia.";
     typeWriter('typing-text-p2', textoPagina2, 45); 
   }
 
-  // Página 3 (id="p3" | Índice 2)
   if (n === 2) { 
     clearTimeout(typingTimeout); 
     const textoPagina3Part1 = "Hace 15 años mis padres daban gracias a Dios por mi, hoy doy gracias a Dios por ellos, por cuidarme, tenerme paciencia y aconsejarme.\n\nDoy gracias a toda mi familia por hacer más especial este día y a todos mis amigos por enseñarme el valor de una verdadera amistad.\n\nDeleite en el señor y él te concederá los deseos de tu corazón. Salmos 37:4";
     typeWriter('typing-text-p3', textoPagina3Part1, 45);
   }
 
-  // Página 4 (id="p4" | Índice 3)
   if (n === 3) {
     clearTimeout(typingTimeout);
-    
     const parte1 = "El momento tan esperado ha llegado, y no sería igual sin tu presencia, por lo cual la familia Roman Bedoya nos complace invitarte este:";
     const parte2 = "19 de julio a las 7:00pm";
     const parte3 = "¡Te esperamos para celebrar juntos este día tan especial!";
 
-    // Escribe parte 1, luego al terminar escribe parte 2, luego parte 3
     typeWriter('typing-text-p4-intro', parte1, 45, function() {
       typeWriter('typing-text-p4-fecha', parte2, 45, function() {
         typeWriter('typing-text-p4-cierre', parte3, 45);
@@ -114,13 +129,11 @@ function handleFirstOpen() {
       musicPlaying = true; 
     }).catch(err => {
       console.log("El navegador bloqueó el auto-play inicial, reintentando...", err); 
-      // Forzar encendido alternativo ante bloqueos nativos de iOS/Android
       audio.muted = false;
-      audio.play();
+      audio.play().catch(() => {});
     });
   }
   
-  // Cambia correctamente de la Portada (Índice 0) a La Quinceañera (Índice 1)
   if (typeof goTo === 'function') {
     goTo(1); 
   }

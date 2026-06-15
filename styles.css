@@ -519,7 +519,7 @@ html, body {
 .page.active {
   opacity: 1;
   pointer-events: auto;
-  position: relative;
+  position: absolute; /* CORREGIDO: Evita que destruya el amontonamiento absoluto */
 }
 
 /* --- HOJA 1: PORTADA --- */
