@@ -477,3 +477,247 @@ canvas#forest-bg {
   .cd-num   { font-size: 1.3rem; }
   .cd-block { padding: 4px 6px; min-width: 55px; }
 }
+
+/* ======================================================== */
+/* OPTIMIZACIÓN MÓVIL ESTRICTA - EVITA ESPACIOS Y SCROLL    */
+/* ======================================================== */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden !important;
+}
+
+#inv-root {
+  width: 100%;
+  height: 100vh;
+  height: -webkit-fill-available;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Forzar que las hojas ocupen exactamente el alto visible */
+.page {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 3vh 20px !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.page.active {
+  opacity: 1;
+  pointer-events: auto;
+  position: relative;
+}
+
+/* --- HOJA 1: PORTADA --- */
+.top-brand-container {
+  text-align: center;
+  width: 100%;
+}
+.title-fairy-main {
+  font-family: inherit; /* Mantiene tu tipografía actual */
+  font-size: 2.5rem;
+  margin-top: -4px;
+  line-height: 1.1;
+}
+.main-invitation-glass {
+  width: 90% !important;
+  max-height: 15vh !important;
+  padding: 10px 15px !important;
+  margin: 1vh 0 !important;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+.main-invitation-glass p {
+  font-size: 0.9rem !important;
+  line-height: 1.35 !important;
+  margin: 0 !important;
+}
+.nav-btn-primary {
+  padding: 12px 35px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 25px;
+  background-color: #C38380;
+  color: white;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(195, 131, 128, 0.4);
+}
+
+/* --- CONTENEDORES GLOBALES AJUSTADOS --- */
+.dual-shiny-container {
+  display: flex !important;
+  gap: 10px !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-height: 25vh !important;
+  margin: 1vh 0 !important;
+}
+
+.shiny-frame {
+  width: 38vw !important;
+  height: 24vh !important;
+  max-width: 140px !important;
+  max-height: 180px !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+
+.shiny-frame img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+.photo-frame {
+  width: 70vw !important;
+  height: 26vh !important;
+  max-height: 200px !important;
+  margin: 1vh auto !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- AJUSTES DE LAS CAJAS GLASS --- */
+.normal-glass-box {
+  width: 90% !important;
+  max-height: 20vh !important;
+  padding: 12px !important;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+.compact-glass-box {
+  width: 90% !important;
+  padding: 10px !important;
+  margin: 5px 0 !important;
+  box-sizing: border-box;
+}
+
+/* --- BOTONES Y CONTROLES --- */
+.controls-container {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  margin-top: auto !important;
+  padding-bottom: 5px !important;
+}
+.btn-group-row {
+  display: flex !important;
+  gap: 10px !important;
+}
+
+/* --- AJUSTES PÁGINA 6 (Detalles) --- */
+.scrollable-details-box {
+  width: 90% !important;
+  max-height: 55vh !important;
+  padding: 12px !important;
+  overflow-y: auto !important;
+  text-align: left !important;
+  box-sizing: border-box;
+}
+.info-block {
+  margin-bottom: 6px;
+}
+.info-val-highlight {
+  font-weight: 600;
+  margin-bottom: 2px;
+  font-size: 0.9rem;
+}
+.msg-text-small {
+  opacity: 0.85;
+  line-height: 1.2;
+  font-size: 0.78rem;
+}
+.separator-line {
+  border: 0;
+  border-top: 1px solid rgba(195, 131, 128, 0.2);
+  margin: 6px 0;
+}
+.confirm-inside-box {
+  margin-top: 6px;
+  text-align: center;
+}
+.info-val-title {
+  font-weight: bold;
+  color: #C38380;
+  font-size: 1rem;
+}
+.whatsapp-btn {
+  width: 100%;
+  padding: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background-color: #C38380;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 4px 8px rgba(195,131,128,0.25);
+}
+
+/* --- AJUSTES PÁGINA 7 (Galería) --- */
+.scrollable-gallery-box {
+  width: 90% !important;
+  max-height: 52vh !important;
+  padding: 10px !important;
+  overflow-y: auto !important;
+  box-sizing: border-box;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+.gallery-item {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 2px solid rgba(195, 131, 128, 0.3);
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Estilos complementarios pequeños */
+.date-highlight-text {
+  font-weight: bold;
+  margin: 4px 0;
+  font-size: 0.95rem;
+}
+.location-title-text {
+  font-weight: bold;
+  margin-bottom: 6px;
+  font-size: 1.05rem;
+  text-align: center;
+}
+.countdown-label-text {
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  text-align: center;
+}
